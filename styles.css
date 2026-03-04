@@ -1,0 +1,166 @@
+:root {
+  color-scheme: light;
+  --green-700: #2f6a4d;
+  --green-600: #3e8c64;
+  --green-100: #e9f5ef;
+  --gray-900: #1e1f25;
+  --gray-700: #4f5562;
+  --gray-300: #d3d9e2;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f6f8fb;
+  color: var(--gray-900);
+}
+
+.hero {
+  background: linear-gradient(140deg, var(--green-700), #245440);
+  color: var(--white);
+  padding: 2rem;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 2fr 1fr;
+}
+
+.subtitle {
+  max-width: 56ch;
+  line-height: 1.5;
+}
+
+.stack-card {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.stack-card ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.layout {
+  max-width: 1100px;
+  margin: 1.5rem auto 2rem;
+  padding: 0 1rem;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.chat-card {
+  grid-column: 1 / -1;
+}
+
+.form-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.form-grid label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: var(--gray-700);
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+input,
+textarea,
+button {
+  border-radius: 8px;
+  border: 1px solid var(--gray-300);
+  padding: 0.65rem;
+  font: inherit;
+}
+
+button {
+  border: none;
+  background: var(--green-600);
+  color: var(--white);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button:hover {
+  filter: brightness(0.95);
+}
+
+.commodity-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.commodity-item {
+  border: 1px solid var(--gray-300);
+  border-radius: 10px;
+  padding: 0.75rem;
+  background: var(--green-100);
+}
+
+.commodity-meta {
+  color: var(--gray-700);
+  font-size: 0.95rem;
+}
+
+.chat-note {
+  color: var(--gray-700);
+  margin-top: 0;
+}
+
+.chat-messages {
+  min-height: 200px;
+  max-height: 280px;
+  overflow-y: auto;
+  background: #f9fafc;
+  border: 1px solid var(--gray-300);
+  border-radius: 8px;
+  padding: 0.5rem;
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.chat-message {
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-radius: 8px;
+  padding: 0.5rem;
+}
+
+.chat-message small {
+  color: var(--gray-700);
+}
+
+.chat-form {
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
+  gap: 0.5rem;
+}
+
+@media (max-width: 860px) {
+  .hero,
+  .layout,
+  .form-grid,
+  .chat-form {
+    grid-template-columns: 1fr;
+  }
+}

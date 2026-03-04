@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farm Link | Farmer to Buyer Marketplace</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <h1>Farm Link</h1>
+      <p class="subtitle">A simple marketplace where farmers upload commodities and buyers purchase directly.</p>
+    </div>
+    <div class="stack-card">
+      <h2>Technology Stack</h2>
+      <ul>
+        <li>HTML5</li>
+        <li>CSS3 (Flexbox + Grid)</li>
+        <li>Vanilla JavaScript (ES6)</li>
+        <li>Local browser storage (no backend needed)</li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h2>Upload Commodity (Farmer)</h2>
+      <form id="commodityForm" class="form-grid">
+        <label>
+          Commodity Name
+          <input type="text" id="name" placeholder="e.g. Maize" required />
+        </label>
+        <label>
+          Quantity
+          <input type="text" id="quantity" placeholder="e.g. 200 kg" required />
+        </label>
+        <label>
+          Price per Unit (USD)
+          <input type="number" id="price" min="0" step="0.01" placeholder="e.g. 2.50" required />
+        </label>
+        <label>
+          Location
+          <input type="text" id="location" placeholder="e.g. Nakuru" required />
+        </label>
+        <label class="full-width">
+          Description
+          <textarea id="description" rows="3" placeholder="Quality, harvest date, and more..."></textarea>
+        </label>
+        <button type="submit">Upload Commodity</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Available Commodities</h2>
+      <div id="commodityList" class="commodity-list"></div>
+    </section>
+
+    <section class="card chat-card">
+      <h2>Farmer ↔ Buyer Chatroom</h2>
+      <p class="chat-note">Use this room to discuss quantity, quality, logistics, and delivery terms. No payment integration yet.</p>
+      <div id="chatMessages" class="chat-messages"></div>
+      <form id="chatForm" class="chat-form">
+        <input type="text" id="sender" placeholder="Your role/name (Farmer John / Buyer Amina)" required />
+        <input type="text" id="message" placeholder="Type your message" required />
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <template id="commodityTemplate">
+    <article class="commodity-item">
+      <h3 class="commodity-name"></h3>
+      <p class="commodity-meta"></p>
+      <p class="commodity-description"></p>
+      <button class="buy-btn" type="button">Buy</button>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
